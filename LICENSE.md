@@ -2,7 +2,9 @@ Click on [this link](#English) to access the English version. 
 
 Cliquez sur [ce lien](#French) pour accéder à la version française.  
 
-[]{#English .anchor}**[ENGLISH]{.underline}** 
+<a name="English"></a>
+
+**ENGLISH**
 
 
 # **GITHUB COPILOT CLI LICENSE**
