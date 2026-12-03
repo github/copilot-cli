@@ -1,3 +1,52 @@
+## 1.0.120 - 2026-12-03
+
+- Add the repeatable `--extension-preload` flag to load trusted Node.js modules before extensions start in local CLI sessions.
+- Use `--blind` with `--model` to hide the selected model in the terminal during blind evaluations.
+- Approve a user-installed extension once for all repositories and folders, or only for folders under the current location's parent.
+- Prevent duplicate MCP policy warnings when a plugin reload overlaps a directory change with `/cd`.
+- Non-interactive runs with --remote now warn on stderr that remote control requires an interactive session, without changing stdout.
+- `copilot sessions import` and `copilot memories import` accept JSONL files with version 1 written as `1.0` or `1e0`.
+- After you stop Autopilot, your next message includes the exit status of background commands that finish afterward, even if they produce no output.
+- Keep messages in order when you send a follow-up before the first prompt starts. Enter steers the first prompt's turn, and Ctrl+Q queues the follow-up behind it.
+- Keep the current /search match selected and update its position in the results when rows above it expand or collapse.
+- `copilot instruction list` now shows external instruction files that sessions load even when their `excludeAgent` string contains commas or surrounding whitespace.
+- Copilot CLI automatically recovers from authorization errors caused by a plan change, so you can keep sending prompts and using /model without signing in again.
+- On Windows, stopping a Codespaces tunnel no longer opens a console window when Copilot CLI is running without a console.
+- MCP servers allowed by a recent registry policy stay available when GitHub API rate limits prevent the CLI from refreshing that policy.
+- Up and Down keep navigating shell command history after you move the cursor with Home, End, or Ctrl+A without editing the recalled command.
+- copilot -p --silent prints only the agent's response, no longer a sub-agent's reply ahead of it
+- Pressing Ctrl+C or sending SIGTERM while Copilot CLI creates its session, finds the last session for `--continue`, or resumes a session no longer reports a launch error with exit status 1.
+- Editing entries in /settings preserves other entries saved after the editor opened, such as plugins enabled in another session.
+- Prevent `copilot -p` from exiting before it delivers the final reply when a background agent finishes and the main agent resumes work.
+- On Windows, sandboxed pip commands can use package indexes configured in the machine-wide pip.ini when sandbox.allowDevToolAccess is enabled.
+- Down can return to your unsent draft after you recall a prompt and move the cursor without editing it.
+- When continuing a session in prompt mode, an unavailable organization-managed Auto tier is reported directly instead of suggesting you sign in again.
+- Restore the --remote, --no-remote, --remote-export, and --no-remote-export CLI launch flags.
+- /settings shows why repository or local settings could not be read when viewing a setting or saving a hook, without exposing internal request details.
+- Preserve pasted text in drafts refined with /refine, even if you send another prompt while refinement is running.
+- MCP commands show why a configuration file is unreadable or invalid without wrapping the error in internal SDK details.
+- Running `copilot -p` now honors MCP sampling approvals saved for the current repository or directory.
+- Identify the selected session in screen reader mode in the Sessions tab, `/session`, `/resume`, and the `copilot --resume` picker.
+- Preserve empty environment variable values and empty list items when you confirm them in /config or /settings.
+- Edits in /statusline and /settings preserve other settings when settings.json contains alternate spellings of the same key. Ignored spellings no longer block saves.
+- Updating a plugin installed directly from a directory, repository, or URL keeps it disabled if you disabled it and reports it as up to date if nothing changed.
+- Prompts blocked by a hook stay visible with their warning, even if you send another prompt while the hook is running.
+- `/move` no longer makes private files and directories readable by other local users when the move fails partway through.
+- `/env` correctly reports that no custom instructions are loaded when you start Copilot CLI with `--no-custom-instructions`.
+- Plugin and MCP commands now identify which repository settings files could not be loaded and explain why.
+- `/limits predict` suggests a session AI-credit limit after Copilot Fusion High selects a model and replies, without needing to resume the session.
+- Quitting while a resumed session's first prompt waits for extensions to start no longer records the prompt as a failed execution
+- `copilot lsp list` reports the JSON syntax error and its line and column when your LSP configuration file cannot be parsed.
+- In non-interactive mode, ask the model once for a summary if it completes tool work but returns an empty final answer.
+- Prevent failed workspace MCP servers from being launched twice after you choose Yes at the folder trust prompt, so your first request no longer waits for a second attempt.
+- Expanded shell output in the concise transcript shows only the final progress update and keeps surrounding output visible.
+- Use Ctrl+X then M to switch models when the Discover shortcut is visible beside Jump to latest.
+- Saved copilot -p sessions record the device-managed context tier when the session starts on the managed model.
+- Autopilot with Assisted Permissions continues to review unrelated tool calls after automatically denying a call before it starts.
+- Switching between sessions no longer keeps old transcript copies in memory, which ran long-lived processes out of JavaScript heap.
+- Pressing Esc in /settings waits for pending edits to finish before closing the dialog.
+- Remove the option to switch back to the classic interactive transcript. The CLI now always uses the concise transcript, even if CONCISE_TRANSCRIPT is set to false.
+
 ## 1.0.119 - 2026-12-02
 
 - Enable the Change session directory tool in Settings to let the agent move the session's tools to another existing directory mid-session without reloading project configuration.
