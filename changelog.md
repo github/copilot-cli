@@ -1,3 +1,61 @@
+## 1.0.121 - 2026-12-04
+
+- Use the new `transparentBackground` setting in `/settings` to keep your terminal's background and transparency while using the GitHub theme.
+- Install marketplace plugins from HTTPS ZIP archives, with optional SHA-256 verification.
+- Show follow-up questions that previously failed to appear when models such as Gemini used uppercase field types.
+- Show rate-limit reset times 24 hours or more away in your local time zone instead of UTC.
+- Keep background sub-agents available after /restart when no unfinished work in the current session needs to be stopped
+- MCP servers stay connected when list-change subscription recovery is refused, so tools remain available.
+- Path approval now reports sandbox startup failures immediately and keeps the current session's sandbox policy unchanged.
+- Plugins from auto-updating marketplaces update in the same CLI session when you choose to trust and remember a new folder.
+- Markdown exports and gists of Copilot Fusion sessions no longer include empty sections that show only a timestamp.
+- Show /refine results or recovered drafts in the timeline instead of filling an unrelated session's input box after you close the original session or clear it and switch away.
+- `/restart` restores sessions and MCP servers when `--additional-mcp-config` is supplied through shell process substitution (`@<(...)`).
+- Keep sessions visible while their host reconnects, and refresh the list as soon as the connection returns.
+- Keep recurring /every cron schedules on time after your Mac wakes from sleep
+- In plan mode, Assisted Permissions no longer treats a request to make changes, such as creating a Git branch, as approval to proceed.
+- Commands that create, modify, or delete Git branches or tags follow normal shell approval rules instead of being treated as read-only.
+- Autopilot with Assisted Permissions continues to review unrelated tool calls after automatically denying a subagent's tool call.
+- Restore colors and formatting in hook progress messages when CLI color output is enabled
+- Prevent unchanged marketplace plugins from reinstalling at every startup when their manifest and marketplace catalog list different versions.
+- Copilot CLI can continue responding to prompts and loading the model list after your Copilot plan changes, without requiring you to sign out and back in.
+- PDF attachments are estimated from their decoded size like the Copilot API's own estimate, so large or scanned PDFs no longer trigger premature conversation compaction
+- Keep progress updates and final answers separate in CLI sessions that use the Responses API.
+- Autopilot continues past the first turn when a task needs more work with Claude Haiku 5.5.
+- In Copilot Fusion sessions, expanded task details show the model the subagent actually runs on.
+- Save feedback and debug log bundles without long delays when a log contains a password value with a missing closing quote.
+- Keep Bash environment, mouse, and dynamic retrieval changes made in /settings when /restart follows a launch with the corresponding flags.
+- `copilot -p` reports background agent failures before exiting instead of leaving users waiting for a follow-up.
+- Keep live reasoning in the concise transcript to three lines without extra indentation or wrapping.
+- `/rewind` with Conversation + files restores existing files Copilot edited through directory symlinks created or retargeted in the rewound turns.
+- Show which MCP server made an approved sampling request and why it failed in the interactive CLI.
+- On Linux, sandboxed shell commands honor COPILOT_CHILD_OOM_SCORE_ADJ and its default, helping keep the CLI session alive when memory runs low.
+- Opening the /model picker in plan mode no longer switches models or shows duplicate model-change notices when the CLI starts with --model.
+- Keep attached images, files, and GitHub references in the first prompt sent with /new, /clear, or /worktree new.
+- On a clean working tree, /security-review checks committed branch changes when you scope the review to a file.
+- Prevent Copilot CLI from freezing or running out of memory while attached to a hosted session.
+- Saved MCP tool approvals no longer count as sampling approvals. The CLI asks before unapproved sampling and declines it in Autopilot.
+- Ctrl+C or SIGTERM while `copilot -p` is starting up exits with status 130 or 143, respectively, instead of exiting 1 with a "Failed to load package index" error.
+- Enter or replace an OAuth client secret and retry sign-in directly from the MCP authentication failure screen.
+- Show MCP servers that need sign-in under 'need sign-in' instead of 'still pending' in the CLI startup summary.
+- Hide /computer from slash command suggestions and /help in managed cloud sessions.
+- Copying Markdown lists from the CLI preserves nested indentation.
+- Skip repository settings that aren't regular files so Copilot CLI can start without hanging or running out of memory.
+- Show a usage error instead of crashing when a global option has an invalid value before a subcommand like `mcp`.
+- `copilot skill remove <name>` now deletes any project skill that `copilot skill list` shows, including skills in `.agents/skills`, `.claude/skills` and the current directory's own `.github/skills`, instead of failing with "No custom, personal, or project skill found"
+- A recurring schedule stops, and says why, when the conversation becomes too large to send, instead of firing into the same error every interval
+- Indexed search recovers from interrupted maintenance without excessive disk activity. New indexes reclaim unused disk space faster.
+- Keep the prompt editor responsive when pasting long prompts.
+- Prevent concurrent credential reads from causing false keychain errors when you sign in or out of Copilot CLI.
+- Prevent non-interactive CLI runs from exiting before follow-up responses from completed background tasks are displayed.
+- Open outgoing connection logs from /environments even while the main CLI log is busy, without losing connection records.
+- Autopilot with Assisted Permissions can retry an action blocked after repeated attempts if you ask for it in a later message. The retry still requires permission review.
+- Autopilot with Assisted Permissions can finish a task after denying an optional edit to a file with a long path, if review confirms the task is complete without the edit.
+- `/settings` and `/config` share one dashboard across sessions. `/settings theme` and `/config theme` open the live-preview picker.
+- Expandable timeline rows show chevrons and support keyboard navigation. Press Ctrl+X, then R to switch between the focused timeline and the full chronological transcript.
+- Run /share and /export while a response is still generating
+- Image attachments retain more detail when the selected model supports higher resolutions.
+
 ## 1.0.120 - 2026-12-03
 
 - Add the repeatable `--extension-preload` flag to load trusted Node.js modules before extensions start in local CLI sessions.
