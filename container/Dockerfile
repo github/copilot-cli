@@ -9,7 +9,7 @@
 # COPILOT_VERSION is a release version without the leading "v" (for example
 # 1.0.105, or 1.0.106-0 for a prerelease). The image contains the checksum-verified
 # `copilot` binary attached to that GitHub release.
-FROM debian:trixie-slim@sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2 AS base
+FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS base
 
 # ca-certificates: HTTPS trust roots. openssl: connection token generation.
 RUN apt-get update \
