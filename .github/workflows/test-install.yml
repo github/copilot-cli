@@ -29,6 +29,8 @@ jobs:
         with:
           persist-credentials: false
       - name: Check shell syntax
-        run: bash -n install.sh tests/install.sh
+        run: |
+          bash -n install.sh
+          bash -n tests/install.sh
       - name: Test installation and failure recovery
         run: bash tests/install.sh
