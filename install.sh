@@ -77,7 +77,8 @@ echo "Downloading from: $DOWNLOAD_URL"
 
 # Download and extract with error handling
 TMP_DIR="$(mktemp -d)"
-trap 'rm -rf -- "$TMP_DIR"' EXIT
+STAGE_DIR=""
+trap 'rm -rf -- "$TMP_DIR" "$STAGE_DIR"' EXIT
 TMP_TARBALL="$TMP_DIR/copilot-${PLATFORM}-${ARCH}.tar.gz"
 if command -v curl >/dev/null 2>&1; then
   curl -fsSL "${CURL_AUTH[@]}" "$DOWNLOAD_URL" -o "$TMP_TARBALL"
@@ -136,12 +137,25 @@ if ! mkdir -p "$INSTALL_DIR"; then
   exit 1
 fi
 
-# Install binary
+# Stage on the destination filesystem so the final rename is atomic. Failed
+# extraction or permission changes must not overwrite a working installation.
+STAGE_DIR="$(mktemp -d "$INSTALL_DIR/.copilot-install.XXXXXX")"
+tar -xz -C "$STAGE_DIR" -f "$TMP_TARBALL"
+if [ ! -f "$STAGE_DIR/copilot" ] || [ ! -s "$STAGE_DIR/copilot" ] || [ -L "$STAGE_DIR/copilot" ]; then
+  echo "Error: Archive does not contain a non-empty regular copilot executable." >&2
+  exit 1
+fi
+chmod +x "$STAGE_DIR/copilot"
+
+# mv treats a directory (including a symlink to one) as a destination folder.
+if [ -d "$INSTALL_DIR/copilot" ]; then
+  echo "Error: $INSTALL_DIR/copilot is a directory." >&2
+  exit 1
+fi
 if [ -f "$INSTALL_DIR/copilot" ]; then
   echo "Notice: Replacing copilot binary found at $INSTALL_DIR/copilot."
 fi
-tar -xz -C "$INSTALL_DIR" -f "$TMP_TARBALL"
-chmod +x "$INSTALL_DIR/copilot"
+mv -f -- "$STAGE_DIR/copilot" "$INSTALL_DIR/copilot"
 echo "✓ GitHub Copilot CLI installed to $INSTALL_DIR/copilot"
 
 # Check if installed binary is accessible
