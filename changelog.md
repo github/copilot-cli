@@ -1,3 +1,57 @@
+## 1.0.122 - 2026-12-07
+
+- Allow organizations to permit allow-all mode only with mandatory sandbox enforcement, while keeping external tools separately authorized
+- Set `workspaceIndependent: true` in your MCP config to make tools from eligible local MCP servers available faster across workspaces.
+- Local sessions keep the Copilot Fusion tier pinned by your organization when you attach from the Sessions tab.
+- When you stop a foreground subagent from /tasks, the transcript shows its active tool calls as interrupted rather than still running, even after resuming the session.
+- `/lsp list` shows the project-configured language server when it overrides a user-configured server with the same name.
+- `/restart` preserves AI credit limits set or removed with `/limits` before the session's first prompt, even when session sync is off.
+- When Copilot starts in plan mode, it warns if it can't use your configured plan model and keeps using the session model.
+- Keep terminal status from showing Autopilot as running or completed after you cancel it between turns.
+- Dismiss the folder trust menu as soon as you accept it, even while plugins are still reloading
+- New prompts no longer wait for background subagents' shell commands or permission requests. /rewind keeps file changes with the turn in which they occur.
+- When GitHub rejects a Microsoft (Entra) sign-in before its expected expiry, a later request renews it automatically, so you no longer need to run /login.
+- Requests no longer fail with "GitHub CLI token lookup timed out after 5 seconds" when `gh auth token` is briefly slow; the request is retried instead.
+- MCP tools that tool search already loaded no longer look unavailable later in a session with GPT models: the agent is told they are loaded and can be called directly
+- When access to a Copilot Fusion tier is denied, the CLI explains why it used a fallback model and points you to /model to switch.
+- `/mcp edit` and `/mcp delete` point to the custom agent definition for its MCP server instead of reporting that the server can't be found.
+- Prevent HTML anchors and other invisible HTML from adding extra blank lines to replies in interactive sessions.
+- Show "Waiting for background shells" when background agents finish or are stopped and only background shells are still running.
+- Numbered checklists in the interactive timeline show each step's number alongside its checkbox.
+- Plugin model provider names in `/model` are drawn as plain text, so escape sequences in a plugin's manifest can no longer restyle the picker or add a link to the dialog that adds the provider.
+- When `--auto-tier` rejects a value in a local session, the CLI recommends only Auto profiles that can start the session.
+- Restore slash commands such as /allow-all and /usage in sessions attached from the Sessions tab, and remove the false skills-loading warning when attaching.
+- `/resume` accepts a short session ID even if you haven't sent a message in that session yet.
+- Keep the model hidden with `--blind` when a rate limit switches the session to Copilot Fusion.
+- Enter plan mode with the current session model and show a warning if the configured plan model can't be applied.
+- `/copy` leaves out partial replies that were replaced after an automatic retry.
+- The CLI no longer reports a reasoning effort that Auto ignores when switching models or selecting a custom agent.
+- `/diff` shows patches for small deleted or renamed files that share a path with a directory containing many changes, instead of incorrectly reporting them as too large.
+- `/memory on` now tells you when Copilot Memory is unavailable because you're signed out of GitHub and the session has no other way to store memories.
+- Show that you declined a nested sub-agent's tool request instead of reporting that the sub-agent generated no response
+- `/restart` preserves AI credit limits changed or removed with `/limits` in saved sessions instead of reapplying `--max-ai-credits`.
+- Fixed-time `/after` reminders run at their scheduled time or shortly after your computer wakes if that time passed during sleep.
+- Keep shell mode active when the agent finishes responding instead of automatically restoring a stashed prompt.
+- Interactive replies display characters such as & and < correctly in HTML blocks instead of showing their escape sequences.
+- Restore the Ctrl+E hint for changing environments after a Ctrl+X shortcut is dismissed.
+- Copilot no longer reports stopped background shell commands as running after you remove them from `/tasks`.
+- The CLI no longer shows a misleading retry notice when you cancel a model request while it is waiting to retry.
+- In /settings, show an error below the input when a numeric setting is left blank or given a nonnumeric value, so you can correct it without closing the editor.
+- Make highlighted rows in command, file, and path pickers readable in macOS Terminal and other light 16- and 256-color terminals whose palette has a light gray that reads on the highlight.
+- Show accurate todo counts in the Autopilot goal panel when using a local time zone other than UTC.
+- `/rewind` with Conversation + files restores edits to both files when Copilot changes a directory symlink's target between edits.
+- Prevent duplicate MCP server loads and notifications at startup and when using /cd with repositories that disable MCP servers.
+- `/restart` starts each configured MCP server only once and no longer shows an unnecessary reload notice.
+- Keep stashed drafts when an agent turn ends during Ctrl+R history search and you select a match.
+- Copilot CLI keeps policy-restricted actions blocked when a required managed-settings refresh fails, even without a local policy cache.
+- Allow MCP OAuth sign-in and token refresh when servers omit the token type or return a quoted token lifetime
+- Keep MCP servers connected by refreshing OAuth tokens even when the server returns a non-string ID token.
+- On short terminals, permission prompts show how many lines are hidden and require scrolling to the end before approving.
+- Update Browser Use to 0.3.0 with browser profile names in prompts, more reliable iframe and screenshot handling, and fixed back/forward navigation
+- On Windows, Microsoft Entra sign-in windows show which MCP server is requesting sign-in.
+- Set COPILOT_OTEL_FILE_EXPORTER_MAX_BYTES to opt in to size-based rollover for local OpenTelemetry exports. Archives are never deleted automatically.
+- Show when Copilot CLI is reconnecting or hasn't received a response for a while, so you can tell when a request may still be running.
+
 ## 1.0.121 - 2026-12-04
 
 - Use the new `transparentBackground` setting in `/settings` to keep your terminal's background and transparency while using the GitHub theme.
