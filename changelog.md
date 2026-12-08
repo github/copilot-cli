@@ -1,3 +1,110 @@
+## 1.0.123 - 2026-12-08
+
+- Copilot CLI warns when skill information is shortened or omitted because it exceeds the prompt budget and points to `SKILL_CHAR_BUDGET` to adjust the limit.
+- Opt in to programmatic tool calling in /settings. It is off by default, and changes take effect after restarting Copilot CLI.
+- The footer no longer flashes the previous branch's pull request number or check counts when you switch branches or repositories.
+- Keep valid generated session titles like "Bold Title in Android Apps", both when naming a new session and when running `/rename` without a name.
+- On Linux and macOS, Copilot can find and open files with literal backslashes in their names even when glob and grep results are summarized.
+- In sandboxed CLI sessions, grep and glob can now search extension SDK files and other session paths that were already readable with view.
+- Steering the main conversation no longer causes sub-agents to stop waiting for their shell commands to finish, even if the main turn was waiting on an agent.
+- Granting folder trust for the current session no longer triggers a false managed policy warning or leaves an extra session behind when resuming.
+- Clear the Working indicator when a response finishes, even after conversation compaction.
+- When the content filter stops a reply, the notice that the model returned no content now appears once instead of repeating.
+- Keep distinct pytest warnings and tracebacks in compacted shell output, even when they share the same first line.
+- Show failed tool calls and their error messages in `copilot -p` output and the raw transcript when a tool receives a non-text value where it expects text.
+- Apply normal permission checks when Copilot accesses internal session files instead of automatically trusting them as workspace files.
+- After you trust a folder, automatic MCP reloads no longer retry failed servers with unchanged configurations. Manual reloads still retry them.
+- Pass the live session handle and workingDirectory directly on canvas callback contexts so extension canvases restore reliably on session resume.
+- Dismiss Copilot Fusion feedback, session feedback, and Auto tier recommendation hints with Ctrl+X, then X.
+- Session usage totals include completed background context summaries even if you close the session before the summary is applied
+- Running Copilot CLI sessions keep their custom instructions when you start or resume another session.
+- Keep the "Disabled tools" notice out of assistant replies in `copilot --acp` while still reporting unknown tool names.
+- The /model picker shows the active context window in bold, so pressing Tab visibly switches it even when the terminal limits or adjusts colors.
+- Prevent bursts of streamed output from taking hosted sessions offline. If the host stops unexpectedly, the CLI exits with an error so a supervisor can restart it.
+- Hosted and shared sessions (host mode, session sharing and SDK hosts) no longer go offline when tool output, shell output or progress updates arrive faster than the host can acknowledge them.
+- The built-in SQL tool preserves every column and its value in local query results, even when joins or aliases produce duplicate column names.
+- The footer drops the previous branch's pull request tag as soon as you switch branches, instead of showing it next to the new branch until its lookup returns
+- Hide the Enter shortcut hint in the /model picker when the highlighted model cannot be selected.
+- The /model picker shows Tab and left/right arrow shortcuts only when they work on the highlighted row.
+- The CLI footer now shows how much context is still in use immediately after `/rewind` or `/undo`, without waiting for the next prompt.
+- Show a notice when Copilot needs your response while /ask or /btw is open, so you know to close the dialog and respond.
+- Prompts you take back with Esc Esc before the model answers no longer appear in local session search or summaries.
+- Ctrl+C pressed in Autopilot just after one turn ends and before the next continuation starts now stops the request, instead of only showing the exit hint while Autopilot keeps going.
+- Hide the misleading Ctrl+C interrupt hint when Copilot is only waiting for background shells. Use /tasks to stop those shells.
+- Review and approve or reject changes in your connected IDE when Copilot proposes creating an empty file or removing all text from a file.
+- Pressing Ctrl+C before the CLI interface appears no longer leaves stray characters at the shell prompt.
+- Preserve `npm pack` report details, including package size and file count, when Copilot runs it in the same shell command as `npm ci` or `npm install`.
+- Directories added with /add-dir appear immediately when you open the file picker by typing @.
+- Keep prompts and replies from a second terminal in session history when a background shell or agent task finishes in the first terminal.
+- Image reads no longer show an incorrect line count in the CLI.
+- Preserve existing editor keybindings in VS Code, Cursor, and Windsurf when /terminal-setup runs overlap.
+- Keep grep matches tied to the correct files and line numbers when searching dated build logs that contain compiler warnings.
+- Preserve leading asterisks in Markdown code blocks inside bulleted lists instead of turning them into bullets.
+- Press Esc once to cancel tool approval prompts or close pickers like /model and /ide, even when a timeline row has focus.
+- Copilot can create SQLite triggers in the session database, even when the same SQL batch contains other statements.
+- Tool approval prompts and /share exports show large integer arguments exactly, without blanking the terminal or failing to export.
+- A stopped subagent's own view (Enter on its `/tasks` row) shows the command it was running as interrupted instead of still running.
+- Searching the Issues or Pull requests tab for a number with no issue or pull request shows no match instead of "Search failed." with the raw API error.
+- Report the number of skills a plugin actually loads when you install or update it.
+- Copilot reports the recorded exit code when listing completed detached shell commands, so it can tell whether a background command succeeded or failed.
+- Expanded GitHub Code Search results no longer include a redundant result count or repeat the requested repository.
+- Remote access now tells you when you need to sign in or when offline mode makes it unavailable, instead of pointing you to a setting that's already on or a command you can't use.
+- `copilot -p` and sessions resumed with `--resume` now leave the skills listed in `disabledSkills` out of the skill budget warning and the skill list they report.
+- Show previously missing status lines in `copilot -p` when Copilot sends a message to multiple agents or an agent group.
+- Keep your place when you're scrolled up and a large update to a streaming reply redraws the text or table you're reading.
+- Prompts sent after `/cd` wait for slow-starting MCP servers instead of failing after 30 seconds
+- Collapsed tool summaries count each file once, even when Copilot reads it in chunks or reads it again.
+- Show the correct ages for earlier turns in `/rewind` when resuming a session whose event log rotated.
+- Pressing Ctrl+Z when Copilot was started without a job-control shell (for example `tmux new-session copilot` or `ssh -t host copilot`) no longer leaves the terminal unresponsive: the prompt comes back with its draft.
+- `copilot --version` no longer fails with `Resource temporarily unavailable (os error 11)` when its output goes to a pipe that is full until the reader catches up.
+- Custom agents using `file_search` now find both `README` and `README.md` with `README{,.md}` instead of silently omitting `README`.
+- Keep Markdown task list checkboxes on the same line as their labels in prompt mode and /ask, even when blank lines separate the items.
+- Show tool calls under the correct task in the focused timeline when the agent moves from one task to another.
+- Ctrl+T toggles reasoning display even when pressed before the default model finishes loading at startup.
+- Warn when entering Autopilot in another session if its permission policy may automatically deny tool calls.
+- /delegate works with GitHub remotes that use SSH over port 443 (ssh.github.com).
+- The `/settings` map editor (Env, Extra known marketplaces and other map settings) keeps each entry's name whole beside a long value, instead of cutting the name and moving that value out of line.
+- Proxy auto-config scripts and `run_program` use the first occurrence of ambiguous local times when daylight saving time ends
+- Resumed and shared Copilot Fusion transcripts show routing warnings and first-pass previews below the prompt they belong to when Copilot recalls memories.
+- /search scrolls to the selected match after you expand a timeline row in a long session.
+- Show prompts only in the queue while MCP servers start after `/cd`, instead of showing them as both queued and sent.
+- Directories approved for the session at a permission prompt now appear in the @ picker.
+- The session SQL tool no longer skips or splits statements incorrectly when quoted names or aliases contain apostrophes, semicolons, or comment markers.
+- Copilot can accurately report which files it already changed when you cancel a multi-file patch partway through approval
+- Keep the stashed draft when you press Ctrl+S during Ctrl+R history search and then select or run a match.
+- After switching to Autopilot with Shift+Tab, setting an objective with /autopilot or /goal no longer incorrectly reports that the objective was inferred.
+- Use a short session ID with `/resume` to reload the current session even before sending its first prompt.
+- Show the reset date and an upgrade link when Copilot Free users run out of monthly chat requests in the CLI.
+- The SQL tool returns results for valid queries without a space after SELECT, VALUES, or EXPLAIN, such as `SELECT*FROM todos`.
+- When you try to enable Browser Use or Computer Use blocked by your organization, the CLI explains why the plugin stays off and confirms that your preference was saved.
+- `/resume` explains why a saved session can't be loaded instead of reporting it as not found.
+- Retry without images when the model rejects an oversized image, so the session can continue.
+- Conversation compaction retries with less history when it hits the model's context limit, including during /compact and model switches.
+- Signing in to an MCP server whose token never expires no longer asks you to sign in again every time Copilot starts.
+- Install and update commit-pinned plugins when the requested commit is already cached and a stale Git shallow lock is present.
+- Fix /rewind so it can rewind early turns in resumed sessions after compaction and restore their file changes when requested
+- Fix sign-in failures for Microsoft Entra-protected MCP servers that advertise OAuth client ID metadata support.
+- The ci-status statusline item's pull request lookup costs 1 GitHub rate-limit point instead of 5 in the usual case, so open sessions use less of your GitHub API limit.
+- In ACP clients, Copilot shows clear labels when listing shell sessions or reading and stopping PowerShell sessions, and marks PowerShell output reads as read operations.
+- Starting a turn no longer hangs when a plugin reload is stuck in another session on the same profile.
+- Prevent repeated terminal warnings during CLI startup when managed policy fails to apply and the automatic retry also fails
+- Assisted Permissions ask for approval before running commands or transferring files on remote hosts you haven't named, even for read-only commands.
+- Assisted Permissions reviews unrequested searches for private keys and attempts to list or read personal credential stores instead of approving them without review.
+- Assisted Permissions no longer gets stuck on accumulated automatic denials from earlier turns in long-running sessions.
+- Assisted Permissions asks for manual approval less often on Copilot Free and Student plans when Auto selects a model that can't review permission requests.
+- Assisted Permissions no longer treats a command that ran and failed as a prior permission denial when reviewing follow-up actions, such as installing a missing dependency.
+- Path access prompts show the full shell command and what it intends to do before you approve access.
+- Assisted Permissions avoids unnecessary approval prompts for routine actions like requested local Git merges and file renames, while still honoring your restrictions.
+- Expand a completed "Asked user" timeline entry to see the full question and the options you were offered.
+- On Windows, start a new local-model chat even if the previous session's model server is still shutting down.
+- On supported Windows hosts, retry sandbox creation with narrower permissions when IT policy blocks it.
+- When the sandbox blocks a command partway through, you can add the path and let Copilot continue without re-running the steps that already ran, and Copilot is told what happened
+- Let agents load, inspect, configure, select, and navigate Session Log Viewer canvases
+- Show loading and error messages in /subagents when looking up the complementary model, and let users back out with Escape.
+- Reduce memory use in long-running Copilot CLI sessions while keeping older session history available on demand.
+- Assisted Permissions asks for approval less often when Copilot chains or pipes read-only shell commands that stay within your workspace.
+- Show Policy Helper diagnostics, and Policy Helper failures that let the session continue, as warnings.
+
 ## 1.0.122 - 2026-12-07
 
 - Allow organizations to permit allow-all mode only with mandatory sandbox enforcement, while keeping external tools separately authorized
