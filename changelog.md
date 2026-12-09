@@ -1,3 +1,69 @@
+## 1.0.124 - 2026-12-09
+
+- Use voice dictation to answer free-text prompts when Copilot asks a question or requests more information.
+- Set `voice.language` to tell voice dictation which language to expect instead of relying on automatic detection.
+- Set sandbox filesystem rules separately for Windows, Linux, and macOS using `sandbox.userPolicy.filesystem.platforms` in your CLI settings.
+- Set `oauthScopes` for remote MCP servers without specifying an `oauthClientId`.
+- Computer Use is available on Linux. It turns on the desktop's accessibility setting and leaves it on, starts apps on XWayland under Wayland, and as root starts Chromium browsers without their sandbox
+- Choose a Copilot Fusion tier when launching the CLI in ACP mode with `--fusion-tier` or `--auto-tier`.
+- Keep chat input available when an approved project extension recovers without changes, instead of asking for approval again.
+- Warn when the selected model does not support the reasoning effort in settings.json, and show what the CLI uses instead.
+- A long-running session with enterprise managed settings no longer rejects the next prompt with "Managed settings could not be confirmed." after a routine hourly policy refresh.
+- On Windows, plugin marketplace updates fail faster when a locked cache can't be replaced, without downloading a replacement they can't install.
+- The `/model plan` picker shows the Enter shortcut when you can select Copilot Fusion, even if your saved Fusion tier is unavailable.
+- Fix search progress labels and /share exports that could name a folder Copilot did not search.
+- Show interleaved reasoning and commentary in the correct order in the live timeline, matching what you see after resuming the session.
+- The CLI transcript no longer shows finished background commands as still running once their exit status is reported, even after you resume a session.
+- `/chronicle reindex` no longer skips an entire session when a crash cut the last record of its transcript inside a multibyte character.
+- The collapsed Search summary counts only matching lines, not surrounding context or separators.
+- Copilot is less likely to guess what's in an image it couldn't read or process.
+- /resume no longer lists an unnamed session you closed without sending a message because it was started with --allow-url or --allow-all-urls, or logged a startup warning.
+- On Windows, Assisted Permissions avoids unnecessary approval prompts for eligible read-only commands when using Microsoft Store PowerShell or when PATH has an unused drive-relative entry.
+- Actions approved by Assisted Permissions run in background CLI sessions without waiting for you to switch back.
+- When you return to your session after previewing another in the Sessions sidebar, prompts no longer wait for the other session's MCP servers to reload.
+- Avoid repeating temporary warnings within a session, such as skill budget warnings when skills reload
+- When an agent is working, `/mcp auth` shows which server's sign-in is paused and when to retry instead of spinning indefinitely.
+- Resuming a session no longer shows a stale `/chronicle reindex` progress banner.
+- Copilot CLI starts in interactive and prompt modes even when it can't read your settings.json, leaving the file unchanged.
+- Preserve captured output such as grids and dot rows in pytest reports instead of mistaking it for test progress.
+- Preserve Yarn 4 workspace listings when Copilot chains `yarn workspaces list` and `yarn install` with `&&` in either order.
+- Subcommands such as `copilot version` and `copilot plugin list` no longer log a false "Failed to inspect settings.json for unknown keys" warning when settings.json has no unknown keys
+- Keep the selected /search match in view when navigating right after expanding a timeline row.
+- Preserve the next shell command you type when Copilot CLI exits because of an unknown option or argument, a missing option value, or a value that is not one of an option's choices.
+- Show the actual folders searched by grep and glob in the CLI timeline and raw transcript
+- Pressing Esc or Ctrl+C right after accepting a sandbox folder grant stops the turn without losing the grant in the current session.
+- Disabling the built-in GitHub MCP server with a differently cased name no longer causes a 15-second delay or a false failure message at startup or on MCP reload.
+- Copilot keeps output from passing Rust tests run with `--nocapture` or `--show-output` instead of mistaking it for Cargo build progress.
+- In /subagents, show shortcut hints only for actions available on the highlighted row.
+- `/chronicle reindex` shows the progress banner before the completion summary, even when reindexing finishes quickly.
+- Keep the functions and source lines where goroutines are blocked when condensing Go panic and deadlock output, and group only matching stacks from the same creation site.
+- Sandbox proxy authentication works when the username or password entered in /sandbox contains a percent sign.
+- Show a warning when a queued slash or shell command does not run because you switched to another session.
+- Show model refusals and content filter notices in `copilot -p` even after blank streamed output, and put notices on a separate line after cut-off replies.
+- On Linux, Copilot distinguishes folders blocked by the sandbox from missing folders when searching file names or contents.
+- Show quota reset times in the configured time zone on Unix when TZ starts with a colon or points to a time zone file.
+- Keep successful file reads and directory listings correctly labeled and counted in the raw transcript after their paths are deleted or replaced
+- When an MCP server withdraws a sampling request or disconnects while its approval is open, the approval now closes instead of staying on screen and running a model call nobody receives.
+- When the model API or proxy refuses a connection, the CLI retry notice identifies the refusal instead of reporting a server error.
+- Remote sessions can start when the requested repository is already checked out on the host.
+- /resume no longer lists an unnamed session you closed without sending a message after changing its mode, tool permissions or folder, or that ran a session-start hook.
+- The ci-status statusline item checks GitHub less often while nothing changes - every two minutes while checks run and every ten once they have finished - instead of every minute, so many open sessions use far less of your GitHub API rate limit. It still checks a minute after each turn, a branch switch or a change in the checks.
+- Resumed sessions include credits already used by background compaction, even if the session closed before applying its result
+- When /clear interrupts prompt preparation, explain that the session changed instead of incorrectly reporting a plugin policy change.
+- Assisted Permissions avoids unnecessary approval prompts for eligible Git commits and pushes chained with commands like `git --no-pager log -1`.
+- Assisted Permissions in Autopilot can keep reviewing unrelated tool requests after repeated automatic denials, even when no one sends a new message.
+- Autopilot with Assisted Permissions no longer stops when a background refresh blocks unapproved extensions from launching.
+- Assisted Permissions avoids unnecessary approval prompts for routine work with temporary session files and reviews access to sensitive session metadata.
+- Keep answer choices visible when Copilot asks a long question, and use Page Up and Page Down to read the rest.
+- Signing in again with /mcp auth now reconnects an MCP server that rejected your earlier sign-in, instead of retrying with the rejected token until you restart the CLI.
+- Use `/sandbox` to view and edit filesystem rules for Windows, Linux, macOS, or all operating systems without changing rules for other targets
+- Show assistant notes directly in the concise timeline without expanding tool calls
+- Set `COPILOT_BLIND_MODEL_LABEL` to display a custom label instead of "Model hidden" when running Copilot CLI with `--blind`.
+- View images up to 20 MiB instead of the previous 10 MiB limit
+- Use the arrow keys in the /model picker to see which Auto and Fusion tiers are unavailable and why.
+- Auto-launch built-in, trusted project, repository-enabled plugin, managed, and SDK-host extensions without a launch prompt
+- Assisted Permissions can ask for approval less often for routine read-only MCP calls and interactions within an app or browser page you've authorized.
+
 ## 1.0.123 - 2026-12-08
 
 - Copilot CLI warns when skill information is shortened or omitted because it exceeds the prompt budget and points to `SKILL_CHAR_BUDGET` to adjust the limit.
