@@ -1,0 +1,36 @@
+name: Test installer
+
+on:
+  push:
+    paths:
+      - install.sh
+      - tests/install.sh
+      - .github/workflows/test-install.yml
+  pull_request:
+    paths:
+      - install.sh
+      - tests/install.sh
+      - .github/workflows/test-install.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check shell syntax
+        run: |
+          bash -n install.sh
+          bash -n tests/install.sh
+      - name: Test installation and failure recovery
+        run: bash tests/install.sh
