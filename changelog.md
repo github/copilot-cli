@@ -1,3 +1,43 @@
+## 1.0.126 - 2026-12-14
+
+- Add GPT-6.3 Astra to the model picker for accounts with access.
+- Use the `reasoningSummary` setting to choose automatic, concise, detailed, or no reasoning summaries in Copilot CLI.
+- Copilot CLI in headless server mode reuses MCP OAuth sign-ins across processes that share the same COPILOT_HOME.
+- When you hit an account-wide request limit, Copilot CLI asks you to wait instead of offering to switch or automatically switching to Auto.
+- On Windows, /sandbox rejects new Enumerate-only path overlaps at save time, names the covering folder, and keeps your edits open. Existing overlaps no longer block unrelated changes.
+- With sandboxing enabled, Copilot can now read text reference files bundled with active plugin skills.
+- Restore built-in Windows PowerShell 5.1 commands such as Get-Content and Set-Location when running in the CLI sandbox.
+- Switching back to your saved default model with /model now keeps its saved reasoning effort and context window, instead of resetting them to the model's defaults.
+- /resume opens a session whose last model was added by an extension, instead of failing with "Previously registered provider model ... is no longer registered"; the model works again once the extension adds it.
+- Signing in through the GitHub CLI no longer risks signing you out of gh when gh is slow to refresh its token.
+- Directories added with /add-dir stay allowed across /clear, /new, /resume, and /restart
+- Stalled MCP tool calls now time out instead of leaving Copilot CLI waiting indefinitely.
+- Keep automatic tool approval with --yolo disabled when a required managed settings refresh fails before any policy is loaded.
+- Fix conversation compaction failures when replaying tool searches with long argument names.
+- Press Backspace immediately after a pasted file path becomes an attachment to remove the attachment and restore the path as plain text.
+- Show server-provided explanations for connection failures when adding a remote MCP server with /mcp add.
+- Reduce delays on the next prompt after your computer wakes from sleep or briefly loses its network connection.
+- Installing or updating a plugin from a large marketplace no longer fails because the marketplace refresh stopped Git's checkout after 10 seconds without output; the checkout now gets the same 60 seconds as clone and fetch.
+- Assisted Permissions can resume automatic approvals when its approval models become available again, without restarting the CLI session.
+- Autopilot with Assisted Permissions no longer incorrectly blocks unrelated tool calls after certain automatic denials.
+- Copilot Fusion uses earlier tool results when revising a response, helping it avoid repeating work such as starting a second worker for the same task.
+- PowerShell commands on Windows report accurate exit codes in Constrained Language mode and still run if a shell initialization script fails.
+- Copilot Fusion shows its fallback warning below the prompt it applies to, even when a model catalog warning appears during the turn.
+- Sandbox errors now identify when host rules block a destination based on its resolved IP address, instead of incorrectly reporting a network reachability restriction.
+- On Windows, sandboxed commands can run workspace Python virtual environments backed by trusted system-wide CPython installs, even when the base interpreter is not on PATH.
+- On macOS, local Git commands such as `git status` work in the sandbox even when Git and GitHub CLI authentication are disabled.
+- A permission prompt that must be scrolled to the end before approving no longer shows its Yes as the highlighted, selectable answer while Enter and 1 do nothing; it is drawn like the other unavailable answers until the end is reached.
+- The mouse wheel over a permission prompt that must be scrolled to the end before approving now scrolls its content, so approval can be unlocked without a Page Down key.
+- Prevent unresponsive MCP server sign-ins and token refreshes from leaving the CLI waiting indefinitely.
+- Keep highlighted text readable on light terminal backgrounds when a busy startup delays color detection.
+- Assisted Permissions asks for approval less often for eligible Git pushes alongside commands like `git ls-remote`, or when PowerShell merges error output into standard output.
+- Assisted Permissions can automatically approve safe file listings that use shell wildcards, reducing unnecessary approval prompts.
+- Update Browser Use to 0.4.0 with faster script execution, more reliable navigation, and preserved browser authorization across updates
+- Programmatic tool calls show syntax-highlighted JavaScript and a summary when available in permission prompts and expanded timeline entries.
+- Sandbox errors explain how to recover from unset or empty variables in denied paths, and /sandbox shows how to escape a literal $ as $$ when editing a denied path.
+- Sandboxed shells now always isolate `GH_CONFIG_DIR` on all platforms (fixing `gh --version` on Windows with `sandbox.auth.gh` off) and deny overlapping grants to existing host `gh` config files. Users who previously relied on a readable `GH_CONFIG_DIR` with `sandbox.auth.gh` off must enable `sandbox.auth.gh: true` for GitHub CLI authentication. On Windows hosts that cannot enforce `deniedPaths`, launching from `%USERPROFILE%` with an existing `%APPDATA%\GitHub CLI` directory now fails closed; launch from a project directory or update Windows.
+- Log out of an unavailable saved account directly from `/user switch` without changing which other account is active.
+
 ## 1.0.125 - 2026-12-11
 
 - Let ACP clients send follow-up messages to Copilot during an active turn without cancelling or restarting it
