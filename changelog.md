@@ -1,3 +1,21 @@
+## 1.0.127 - 2026-12-15
+
+- Fix inflated context usage estimates after GPT's hosted tool search loads MCP tools.
+- Restarting `copilot --host-environment` keeps projects added by connected clients available under the same IDs in the same workspace.
+- .NET builds with SourceLink work in sandboxed shell commands without requiring access to your global Git config.
+- Keep queued prompts from getting stuck when your organization's MCP policy refreshes successfully while a subagent is running.
+- In manual permission mode, ACP sessions ask before running read-only shell commands (marked with `_meta["github.com/copilot"].readOnly: true`) unless a rule approves them or the client opts in with `approveReadOnlyShellCommands: true`, without prompting on built-in file reads.
+- Preserve indentation and whitespace outside the requested changes when Copilot edits part of a line, including in files with Windows line endings
+- Changing reasoning effort on newer GPT models keeps cached conversation context when supported and no longer interrupts the conversation if the update is rejected.
+- Pending `run_program` calls with a description resume correctly after restarting Copilot CLI.
+- Approving a tool for the session or a location dismisses other pending permission prompts covered by that approval.
+- Autopilot no longer stalls on plugin launch prompts when Assisted permissions are enabled.
+- Non-interactive runs no longer fail just because the model returns an empty final response after successfully using tools.
+- On Windows, Assisted Permissions avoids unnecessary approval prompts for eligible PowerShell commands that use temporary files and folders.
+- Show why Assisted Permissions automatic reviews fail in the session timeline and in non-interactive prompt mode (`-p`).
+- When you sign in with Microsoft 365 Copilot, the /model picker no longer lists models disabled for selection.
+- Use updated time zone rules for scheduled runs and displayed quota reset times in regions where local offsets changed.
+
 ## 1.0.126 - 2026-12-14
 
 - Add GPT-6.3 Astra to the model picker for accounts with access.
