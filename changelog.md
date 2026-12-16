@@ -1,3 +1,23 @@
+## 1.0.128 - 2026-12-16
+
+- Add Agent Plugins 1.1 support, including portable hooks and skills, plus MCP profiles and extensions.
+- Attach WAV, MP3, M4A, WebM, and Ogg recordings to prompts when using GPT-6.3 Astra.
+- Let organizations configure new CLI sessions to prefer a user's saved model over the organization's default.
+- Switch to an available Copilot model when your current model is retired or disabled for your account.
+- Wait until active `!` shell commands finish before responding to background task completions.
+- Avoid a second approval prompt in Assisted Permissions when you approve an eligible shell command that accesses paths outside your workspace.
+- Copilot CLI can save and vote on memories even when a valid memory scope or vote direction matches a redacted value.
+- Prevent repeated automatic context compaction when it does not free up space, and skip compaction when switching models in sessions without enough conversation history.
+- Stop recurring schedules after eight consecutive access denials or invalid request bodies, with a warning that explains why
+- Remote CLI sessions follow the host's approval and plugin policies instead of applying policies from your local machine.
+- With device policy, Copilot enters the alternate screen after settings load. Terminal hosts that wait for alternate-screen entry must also handle process exit.
+- PowerShell commands start faster on Windows. On PowerShell 7.6 and later, Copilot-launched shells no longer support debugger attachment through the default named pipe.
+- The /model picker shows when models are loading and lets you retry if they fail to load.
+- Improve pasting non-PNG images from the clipboard, including Windows bitmaps
+- Assisted shell approval prompts summarize what long or compound commands do before you decide whether to run them.
+- Assisted Permissions prompts less often for eligible read-only PowerShell commands and Git commands that use `git -C` to inspect workspace directories.
+- Replace RUNNER_LOG_LEVEL_NONE, RUNNER_LOG_LEVEL_ERROR, RUNNER_LOG_LEVEL_WARNING, RUNNER_LOG_LEVEL_INFO, and RUNNER_LOG_LEVEL_DEBUG with RunnerLogLevel values.
+
 ## 1.0.127 - 2026-12-15
 
 - Fix inflated context usage estimates after GPT's hosted tool search loads MCP tools.
