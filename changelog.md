@@ -1,3 +1,51 @@
+## 1.0.129 - 2026-12-18
+
+- Save folder access for future sessions in the same repository with `/add-dir <dir> --save` or eligible permission prompts. View saved folders with `/list-dirs` and revoke access with `/remove-dir`.
+- Load project skills from `.copilot/skills/` and MCP servers from `.copilot/mcp-config.json` in trusted workspaces.
+- Disable built-in Computer Use by default when MCP sandboxing is enabled, and add `sandbox.computerUseBypass` (with managed settings and `/sandbox` dialog support) to opt in to running Computer Use unsandboxed.
+- When you switch accounts, sandbox settings and --no-sandbox warnings no longer reflect the previous account's policy.
+- Copilot CLI's built-in Node.js trust store no longer includes the eMudhra emSign Root CA - G1 root certificate
+- Load Agent Plugins skills that use Copilot-specific frontmatter fields, and warn about unknown fields instead of skipping the skill.
+- Ensure `/logout` clears the signed-out account's sandbox rules while keeping device-managed protections in place, even when the device policy can't be read.
+- Show actionable errors for malformed settings.json and warnings for invalid settings. Non-interactive runs now exit with an error instead of silently ignoring malformed JSON.
+- Programmatic tool calling handles MCP tools that return arrays or scalars and distinguishes an explicit JSON null from a missing result.
+- Copilot Fusion shows progress messages and tool activity while the timeline is collapsed, so you can see the context before answering a question.
+- Fix OAuth sign-in for Figma MCP and support custom callback paths via `auth.redirectPath` for remote MCP servers.
+- Tool search recognizes already-loaded MCP tools and reports when MCP servers are still starting instead of treating their tools as unavailable.
+- Prevent Copilot CLI from hanging or running out of memory when an MCP configuration points to an idle named pipe or a device file.
+- Show a sandbox policy hint when a PowerShell pipeline reports success despite a blocked file read.
+- Keep Anthropic prompt caching adaptive and show one-hour cache-write pricing where available, even when the CLI receives no experiment assignment.
+- Copilot Fusion tries another available model instead of failing a turn when the selected model isn't supported for your account.
+- With a BYOK Anthropic-compatible provider such as DeepSeek and thinking enabled, the turn that starts when a background shell command finishes no longer fails with `400 The content[].thinking in the thinking mode must be passed back to the API`.
+- Autopilot with Assisted Permissions directs you to interactive confirmation instead of asking you to approve in chat when a blocked action requires it.
+- PowerShell commands with ambiguous quoting or parsing now go through permission review instead of being automatically approved as read-only.
+- Assisted Permissions prompts for confirmation before deleting a remote Git branch or tag when it can't verify that the deletion is recoverable.
+- On macOS, the sandbox applies the most restrictive filesystem rule when multiple paths listed in your sandbox policy point to the same file.
+- On Windows, Deno commands in the Copilot CLI sandbox can download and cache remote modules without setting DENO_DIR.
+- After an interrupted managed MCP policy refresh, sending another prompt can recover the session without restarting once the policy is successfully applied.
+- Conversations with mislabeled image attachments no longer fail when switching to Claude or resuming a session with Claude.
+- Copilot Fusion runs fewer unnecessary repair passes by recovering valid review results that were previously discarded.
+- The Environments screen now explains when your organization's remote-control policy blocks registering or adding an environment.
+- Fix an “Access is denied” error when Copilot CLI launches PowerShell or Git inside a Windows AppContainer.
+- The suggested resume command now reflects the permissions active when you exit, without restoring permissions you turned off.
+- After you switch away from a session and return to approve a plan, Copilot implements it with the session model instead of the plan model.
+- Plan mode more consistently blocks in-place edits to workspace files by GNU sed.
+- Switching GitHub accounts with /user switch keeps other CLI sessions and their in-progress requests on their original accounts.
+- Make Team plugin skills and agents available for the first prompt when they finish loading in time, and warn when plugins fail to load
+- Prevent sandboxed processes from accessing the host SSH agent and give them a private temporary directory when no custom one is configured on Linux and macOS.
+- Tool schemas that key a map by pattern usually keep their value types when sent to the model, instead of degrading to a text description; maps that already constrain their values another way still degrade as before
+- Copilot Fusion can switch to another model instead of failing when the system prompt and tool definitions don't fit the selected model's context budget.
+- Assisted Permissions can review MCP and custom tool calls that don't match an enterprise permission rule. Explicit ask rules still require your approval.
+- In shared CLI sessions, Assisted Permissions can approve eligible MCP and custom tool requests without prompting when enterprise policy defaults to ask.
+- On Windows, Assisted Permissions reviews ambiguous PowerShell commands instead of treating them as definitely read-only or relying on uncertain Git arguments.
+- `copilot sessions list` displays a table that fits your terminal, and `--local` lists sessions faster when you have a large session history.
+- When the sandbox blocks a host, Copilot now names the blocked host so you can allow it, instead of a bare proxy 403 from tools like NuGet.
+- Copilot Fusion can ask for feedback when you switch tiers, and you can add written feedback after giving a thumbs-down.
+- HydraFusion starts processing prompts sooner, with a shorter wait before the first model call.
+- Show when MCP tools are waiting for sign-in or authorization, and time out unanswered sign-in requests sooner.
+- When single sign-on (SSO) blocks all Connectors, the CLI explains how to authorize your GitHub token and reconnects automatically after you update your credentials.
+- Request GitHub code search indexing only when a search needs it, not at session startup. Copilot can search a local checkout while the index is unavailable.
+
 ## 1.0.128 - 2026-12-16
 
 - Add Agent Plugins 1.1 support, including portable hooks and skills, plus MCP profiles and extensions.
